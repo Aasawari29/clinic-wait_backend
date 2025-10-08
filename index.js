@@ -128,14 +128,9 @@ app.get("/api/patients/:token/:department", async (req, res) => {
       return res.status(404).json({ message: "Patient not found" });
     }
 
-    // simulate status for demo (you can replace this with actual field in schema)
-    const statusOptions = ["Waiting", "In Progress", "Completed"];
-    const randomStatus =
-      statusOptions[Math.floor(Math.random() * statusOptions.length)];
-
     return res.json({
       ...patient.toObject(),
-      status: randomStatus,
+      status: patient.status, // Return actual status from database
       registrationTime: patient.createdAt,
     });
   } catch (err) {
