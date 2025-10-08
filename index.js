@@ -229,8 +229,8 @@ app.get("/api/departments", async (req, res) => {
         id: d._id,
         name: d._id,
         currentToken:
-          sortedWaitingList.length > 0 ? sortedWaitingList[0].tokenNumber : null,
-        nextToken: sortedWaitingList.length > 1 ? sortedWaitingList[1].tokenNumber : null,
+          servingList.length > 0 ? servingList[0].tokenNumber : null,
+        nextToken: sortedWaitingList.length > 0 ? sortedWaitingList[0].tokenNumber : null,
         totalServed: servedList.length,
         waitingPatients: sortedWaitingList.map((p) => ({
           id: p.tokenNumber,
